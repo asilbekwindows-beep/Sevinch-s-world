@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sevinch's World 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+.card-img {
+    width: 100%;            /* Karta kengligiga moslashadi */
+    height: 180px;          /* Balandlikni bir xil qiladi */
+    object-fit: cover;      /* Rasmni cho'zmasdan chiroyli kesadi */
+    border-radius: 15px;    /* Dizayningizga mos yumshoq burchaklar */
+    margin-bottom: 10px;
+}
+  :root {
+    --pink: #FFB6C1;
+    --hot-pink: #FF69B4;
+    --fuchsia: #FF1493;
+    --lemon: #FFF44F;
+    --lemon-soft: #FFFACD;
+    --lavender: #E6B8FF;
+    --mint: #C8F7C5;
+    --cream: #FFF8F0;
+    --blush: #FFE4EE;
+    --gold: #FFD700;
+  }
+.card-img {
+    width: 100%;            /* Karta kengligiga to'liq moslashadi */
+    height: 150px;          /* Rasmlar balandligi bir xil bo'lishi uchun */
+    object-fit: contain;    /* Rasmni buzmasdan, chiroyli ko'rsatadi */
+    border-radius: 10px;    /* Chetlarini yumshatish */
+    margin-bottom: 10px;
+}
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 20px; height: 20px;
+    background: radial-gradient(circle, #FF69B4, #FFB6C1);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 99999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.2s, height 0.2s;
+    box-shadow: 0 0 10px #FF69B480, 0 0 20px #FFB6C150;
+  }
+  .cursor::after {
+    content: '✿';
+    position: absolute;
+    font-size: 10px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+  }
+  .cursor.big { width: 40px; height: 40px; }
+
+  /* ===== FALLING PETALS ===== */
+  .petal-container {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; z-index: 1000;
+    overflow: hidden;
+  }
+  .petal {
+    position: absolute;
+    top: -50px;
+    font-size: 18px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg) translateX(0); opacity: 1; }
+    50% { transform: translateY(50vh) rotate(180deg) translateX(30px); opacity: 0.7; }
+    100% { transform: translateY(110vh) rotate(360deg) translateX(-20px); opacity: 0; }
+  }
+
+  /* ===== ANIMATED BACKGROUND ===== */
+  .bg-animation {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -2; overflow: hidden;
+  }
+  .bg-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: blobMove 8s ease-in-out infinite alternate;
+  }
+  .blob1 { width: 500px; height: 500px; background: #FFB6C140; top: -100px; left: -100px; animation-delay: 0s; }
+  .blob2 { width: 400px; height: 400px; background: #FFF44F30; top: 30%; right: -100px; animation-delay: -2s; }
+  .blob3 { width: 350px; height: 350px; background: #E6B8FF30; bottom: 10%; left: 20%; animation-delay: -4s; }
+  .blob4 { width: 300px; height: 300px; background: #FF69B420; top: 50%; left: 40%; animation-delay: -6s; }
+  @keyframes blobMove {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(40px, 30px) scale(1.1); }
+  }
+
+  /* ===== HEADER / NAV ===== */
+  header {
+    position: fixed; top: 0; width: 100%;
+    padding: 15px 40px;
+    background: rgba(255,248,240,0.85);
+    backdrop-filter: blur(12px);
+    z-index: 500;
+    border-bottom: 1px solid #FFB6C150;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--hot-pink);
+    text-shadow: 0 2px 10px #FF69B440;
+    letter-spacing: 1px;
+  }
+  .logo span { color: var(--fuchsia); }
+  nav { display: flex; gap: 30px; align-items: center; }
+  nav a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: #a0527a;
+    text-decoration: none;
+    position: relative;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+  }
+  nav a::before { content: '✿'; margin-right: 4px; font-size: 0.7rem; opacity: 0.6; }
+  nav a:hover { color: var(--fuchsia); }
+  nav a::after {
+    content: '';
+    position: absolute; bottom: -2px; left: 0;
+    width: 0; height: 1px;
+    background: var(--hot-pink);
+    transition: width 0.3s;
+  }
+  nav a:hover::after { width: 100%; }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 120px 20px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-flowers {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+  }
+  .hf { position: absolute; font-size: 5rem; animation: floatFlower 6s ease-in-out infinite; opacity: 0.3; }
+  .hf:nth-child(1) { top: 5%; left: 2%; font-size: 7rem; animation-delay: 0s; opacity: 0.25; }
+  .hf:nth-child(2) { top: 8%; right: 3%; font-size: 8rem; animation-delay: -2s; opacity: 0.2; }
+  .hf:nth-child(3) { bottom: 5%; left: 5%; font-size: 6rem; animation-delay: -4s; opacity: 0.22; }
+  .hf:nth-child(4) { bottom: 8%; right: 2%; font-size: 9rem; animation-delay: -1s; opacity: 0.18; }
+  .hf:nth-child(5) { top: 40%; left: -2%; font-size: 5rem; animation-delay: -3s; opacity: 0.2; }
+  .hf:nth-child(6) { top: 40%; right: -2%; font-size: 5rem; animation-delay: -5s; opacity: 0.2; }
+  @keyframes floatFlower {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+  }
+
+  .hero-badge {
+    font-size: 1rem;
+    color: var(--hot-pink);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: fadeUp 1s ease forwards;
+    opacity: 0;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 1.1;
+    color: transparent;
+    background: linear-gradient(135deg, #FF1493, #FF69B4, #FFD700, #FF69B4, #c44dff);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: fadeUp 1s 0.2s ease forwards, shimmer 4s ease infinite;
+    opacity: 0;
+    text-shadow: none;
+    margin-bottom: 10px;
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .hero-subtitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: #c44daa;
+    margin-bottom: 30px;
+    animation: fadeUp 1s 0.4s ease forwards;
+    opacity: 0;
+    letter-spacing: 1px;
+  }
+  .hero-desc {
+    font-size: 1.1rem;
+    color: #a06080;
+    max-width: 500px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+    animation: fadeUp 1s 0.6s ease forwards;
+    opacity: 0;
+    font-style: italic;
+  }
+  .hero-btn {
+    display: inline-block;
+    padding: 14px 40px;
+    background: linear-gradient(135deg, #FF69B4, #FF1493);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    box-shadow: 0 8px 30px #FF69B450;
+    animation: fadeUp 1s 0.8s ease forwards;
+    opacity: 0;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-btn::before {
+    content: '';
+    position: absolute; top: -50%; left: -60%;
+    width: 30%; height: 200%;
+    background: rgba(255,255,255,0.3);
+    transform: skewX(-20deg);
+    transition: left 0.5s;
+  }
+  .hero-btn:hover::before { left: 130%; }
+  .hero-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 40px #FF69B470; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(30px); }
+  }
+
+  /* divider */
+  .divider {
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px;
+    padding: 20px;
+    font-size: 1.5rem;
+    color: #FFB6C1;
+    opacity: 0.8;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    max-width: 200px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #FFB6C1, transparent);
+  }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+
+  .section-tag {
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #FF69B4;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    color: #8B2252;
+    margin-bottom: 15px;
+    line-height: 1.2;
+  }
+  .section-title em { color: var(--hot-pink); font-style: italic; }
+  .section-lead {
+    font-size: 1.1rem;
+    color: #b06090;
+    line-height: 1.9;
+    max-width: 600px;
+    font-style: italic;
+  }
+
+  /* ===== BIO SECTION ===== */
+  #bio {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    padding: 80px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .bio-card {
+    background: linear-gradient(135deg, #FFF0F5, #FFFACD);
+    border-radius: 30px;
+    padding: 50px 40px;
+    border: 2px solid #FFB6C140;
+    box-shadow: 0 20px 60px #FFB6C120;
+    position: relative;
+    overflow: hidden;
+  }
+  .bio-card::before {
+    content: '🌸';
+    position: absolute; top: -20px; right: -20px;
+    font-size: 8rem; opacity: 0.12;
+    animation: floatFlower 5s ease-in-out infinite;
+  }
+  .bio-card::after {
+    content: '🌺';
+    position: absolute; bottom: -20px; left: -10px;
+    font-size: 7rem; opacity: 0.12;
+    animation: floatFlower 7s ease-in-out infinite reverse;
+  }
+  .bio-avatar {
+    width: 100px; height: 100px;
+    background: linear-gradient(135deg, #FFB6C1, #FF69B4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px #FF69B440;
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 10px 30px #FF69B440; }
+    50% { box-shadow: 0 10px 50px #FF69B470; transform: scale(1.03); }
+  }
+  .bio-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: #8B2252;
+    margin-bottom: 10px;
+  }
+  .bio-text {
+    color: #a06070;
+    line-height: 1.9;
+    font-style: italic;
+    font-size: 1.05rem;
+  }
+  .bio-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .tag {
+    padding: 5px 15px;
+    background: linear-gradient(135deg, #FFB6C130, #FFF44F30);
+    border: 1px solid #FFB6C160;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: #c44d88;
+    letter-spacing: 0.5px;
+  }
+  .bio-image-side {
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .flower-frame {
+    background: linear-gradient(135deg, #FFF0F5, #FFF8FF);
+    border: 2px solid #FFB6C160;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    font-size: 5rem;
+    box-shadow: 0 15px 40px #FFB6C115;
+    transition: transform 0.3s;
+    cursor: default;
+  }
+  .flower-frame:hover { transform: translateY(-5px) scale(1.02); }
+
+  /* ===== PORTFOLIO ===== */
+  #portfolio { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .portfolio-card {
+    background: linear-gradient(135deg, var(--blush), var(--lemon-soft));
+    border-radius: 20px;
+    padding: 30px 25px;
+    border: 1px solid #FFB6C140;
+    box-shadow: 0 10px 30px #FFB6C110;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s;
+    position: relative; overflow: hidden;
+    cursor: pointer;
+  }
+  .portfolio-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, #FF69B410, #FFF44F10);
+    opacity: 0; transition: opacity 0.3s;
+    border-radius: 20px;
+  }
+  .portfolio-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 25px 60px #FF69B430; }
+  .portfolio-card:hover::before { opacity: 1; }
+  .p-icon { font-size: 3rem; margin-bottom: 15px; display: block; }
+  .p-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: #8B2252;
+    margin-bottom: 8px;
+  }
+  .p-desc { font-size: 0.9rem; color: #a06070; line-height: 1.7; font-style: italic; }
+  .p-badge {
+    position: absolute; top: 15px; right: 15px;
+    padding: 3px 10px;
+    background: linear-gradient(135deg, #FF69B4, #FF1493);
+    color: white;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+  }
+
+  /* ===== BLOG ===== */
+  #blog { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+  .blog-list { display: flex; flex-direction: column; gap: 20px; margin-top: 40px; }
+  .blog-item {
+    display: flex; gap: 25px; align-items: flex-start;
+    background: linear-gradient(135deg, #FFF8FF, #FFF0F5);
+    border-radius: 20px;
+    padding: 25px 30px;
+    border: 1px solid #FFB6C130;
+    box-shadow: 0 8px 25px #FFB6C110;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .blog-item:hover { transform: translateX(8px); box-shadow: 0 15px 40px #FF69B425; }
+  .blog-icon {
+    width: 55px; height: 55px; flex-shrink: 0;
+    background: linear-gradient(135deg, #FFB6C1, #FF69B4);
+    border-radius: 15px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 5px 15px #FF69B430;
+  }
+  .blog-content {}
+  .blog-date { font-size: 0.8rem; color: #d4a0b5; letter-spacing: 2px; margin-bottom: 5px; }
+  .blog-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: #8B2252; margin-bottom: 6px; }
+  .blog-text { font-size: 0.95rem; color: #a06070; line-height: 1.7; font-style: italic; }
+
+  /* ===== GOALS ===== */
+  #goals { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+  .goals-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .goal-item {
+    background: linear-gradient(135deg, #FFFACD, #FFF0F5);
+    border-radius: 20px;
+    padding: 25px 28px;
+    border: 1px solid #FFD70040;
+    display: flex; gap: 15px; align-items: flex-start;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .goal-item:hover { transform: translateY(-5px); box-shadow: 0 15px 35px #FFD70020; }
+  .goal-num {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: linear-gradient(135deg, #FFF44F, #FFD700);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    color: #8B6000;
+  }
+  .goal-text {}
+  .goal-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #8B5500; margin-bottom: 5px; }
+  .goal-desc { font-size: 0.9rem; color: #a08040; font-style: italic; line-height: 1.6; }
+
+  /* ===== CONTACT ===== */
+  #contact {
+    padding: 80px 40px;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .contact-card {
+    background: linear-gradient(135deg, #FFF0F5, #FFFACD);
+    border-radius: 30px;
+    padding: 60px 50px;
+    border: 2px solid #FFB6C160;
+    box-shadow: 0 20px 60px #FFB6C115;
+    position: relative; overflow: hidden;
+  }
+  .contact-card::before {
+    content: '💌';
+    position: absolute; top: -20px; right: 30px;
+    font-size: 6rem; opacity: 0.12;
+  }
+  .contact-flowers { font-size: 2rem; margin-bottom: 20px; letter-spacing: 5px; }
+  .input-group { margin: 20px 0; text-align: left; }
+  .input-group label {
+    display: block; font-size: 0.85rem;
+    letter-spacing: 2px; color: #c44d88;
+    margin-bottom: 8px; text-transform: uppercase;
+  }
+  .input-group input, .input-group textarea {
+    width: 100%;
+    padding: 12px 18px;
+    background: rgba(255,255,255,0.8);
+    border: 1.5px solid #FFB6C180;
+    border-radius: 12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: #8B2252;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .input-group input:focus, .input-group textarea:focus {
+    border-color: #FF69B4;
+    box-shadow: 0 0 15px #FF69B420;
+  }
+  .input-group textarea { height: 100px; resize: none; }
+  .submit-btn {
+    padding: 14px 50px;
+    background: linear-gradient(135deg, #FF69B4, #FF1493);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px #FF69B450;
+    transition: transform 0.3s, box-shadow 0.3s;
+    margin-top: 10px;
+  }
+  .submit-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 15px 40px #FF69B470; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: linear-gradient(135deg, #2d0820, #4a0030);
+    padding: 60px 40px 30px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  footer::before {
+    content: '🌸🌺🌼🌸🌺🌼🌸🌺🌼🌸🌺🌼🌸🌺🌼🌸🌺🌼🌸🌺🌼';
+    display: block;
+    font-size: 1.3rem;
+    letter-spacing: 5px;
+    margin-bottom: 30px;
+    animation: scrollFlowers 20s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes scrollFlowers {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+  .footer-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: #FFB6C1;
+    margin-bottom: 10px;
+  }
+  .footer-text {
+    color: #d4a0b5;
+    font-size: 0.95rem;
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+  .footer-bottom {
+    border-top: 1px solid #ffffff15;
+    padding-top: 20px;
+    color: #80405a;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+  }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    #bio { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .goals-grid { grid-template-columns: 1fr; }
+    nav { display: none; }
+    header { padding: 15px 20px; }
+    section { padding: 60px 20px; }
+  }
+
+  /* Sparkles on hero */
+  .sparkle {
+    position: absolute;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    pointer-events: none;
+    animation: sparkleAnim 2s ease-out forwards;
+  }
+  @keyframes sparkleAnim {
+    0% { transform: translate(0,0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+
+<!-- Animated Background -->
+<div class="bg-animation">
+  <div class="bg-blob blob1"></div>
+  <div class="bg-blob blob2"></div>
+  <div class="bg-blob blob3"></div>
+  <div class="bg-blob blob4"></div>
+</div>
+
+<!-- Falling Petals -->
+<div class="petal-container" id="petals"></div>
+
+<!-- Header -->
+<header>
+  <div class="logo"><span>S</span>evinch's <span>W</span>orld</div>
+  <nav>
+    <a href="#bio">Mening bog'im</a>
+    <a href="#portfolio">Ijodiy gulzor</a>
+    <a href="#blog">Sehrli bilimlar</a>
+    <a href="#goals">Orzular</a>
+    <a href="#contact">Bog'lanish</a>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-flowers">
+    <span class="hf">🌸</span>
+    <span class="hf">🌺</span>
+    <span class="hf">🌼</span>
+    <span class="hf">🌹</span>
+    <span class="hf">💐</span>
+    <span class="hf">🌷</span>
+  </div>
+  <div class="hero-badge">✿ Xush kelibsiz ✿</div>
+  <h1 class="hero-title">Sevinch's World</h1>
+  <p class="hero-subtitle">Sehrli va chiroyli bir olam...</p>
+  <p class="hero-desc">Bu mening ijodim, qiziqishlarim, orzularim va hayotimning rangli sahifalarim to'plami. Birga kashf etaylik!</p>
+  <a href="#bio" class="hero-btn">🌸 Olamimga kiring</a>
+</section>
+
+<div class="divider">🌸 🌺 🌼 🌷 🌸</div>
+
+<!-- Bio -->
+<div id="bio">
+  <div class="bio-card reveal">
+    <div class="bio-avatar">🌸</div>
+    <h2 class="bio-name">🌺Gulmurotova Sevinch</h2>
+    <p class="bio-text">
+      Salom, men Sevinchman! Bu mening o'z dunyom — gullar, ranglar, ijod va orzular bilan to'lgan sehrli makon. 
+      Hayotni chiroy bilan yashashni yaxshi ko'raman va har kuni yangi narsalar o'rganishdan zavq olaman. 
+      Bu saytga qadam ranjida qilganingiz uchun minnatdorman! 💕
+    </p>
+    <div class="bio-tags">
+      <span class="tag">🎨 Ijodkor</span>
+      <span class="tag">📚 Kitobxon</span>
+      <span class="tag">🌸 Gul sevuvchi</span>
+      <span class="tag">✨ Orzuchi</span>
+      <span class="tag">🎵 Musiqa</span>
+      <span class="tag">💫 Sarguzashtchi</span>
+    </div>
+  </div>
+  <div class="bio-image-side reveal" style="transition-delay:0.2s">
+    <img src="static/sevinch.jpg" alt="Gullar" class="card-img">
+    <div class="card">
+    <img src="static/kapalak.png" alt="Kapalak" class="card-img">
+    <p>Erkin va ozod</p>
+</div>
+  </div>
+</div>
+
+<div class="divider">🌼 💛 🌼 💛 🌼</div>
+
+<!-- Portfolio -->
+<section id="portfolio">
+  <span class="section-tag reveal">✿ Mening ijodim</span>
+  <h2 class="section-title reveal">Ijodiy <em>Gulzor</em></h2>
+  <p class="section-lead reveal">Har bir asarim yuragimdan chiqqan, har bir chizma bir his-tuyg'u ifodasi.</p>
+  <div class="portfolio-grid">
+    <div class="portfolio-card reveal" style="transition-delay:0.1s">
+      <span class="p-badge">Yangi</span>
+      <span class="p-icon">🎨</span>
+      <h3 class="p-title">Rasmlar & Chizmalar</h3>
+      <p class="p-desc">Rang-barang dunyomni qog'ozga tushiraman. Har bir chizma bir hikoya aytadi.</p>
+    </div>
+    <div class="portfolio-card reveal" style="transition-delay:0.2s">
+      <span class="p-icon">✍️</span>
+      <h3 class="p-title">She'rlar & Yozuvlar</h3>
+      <p class="p-desc">Yuragim so'zlari, qog'ozga to'kilgan his-tuyg'ularim. Har bir misra bir nafas.</p>
+    </div>
+    <div class="portfolio-card reveal" style="transition-delay:0.3s">
+      <span class="p-badge">Sevimli</span>
+      <span class="p-icon">📸</span>
+      <h3 class="p-title">Suratlar</h3>
+      <p class="p-desc">Hayotning go'zal lahzalarini abadiylashtiraman. Har surat bir xotira.</p>
+    </div>
+    <div class="portfolio-card reveal" style="transition-delay:0.4s">
+      <span class="p-icon">🌺</span>
+      <h3 class="p-title">Gul Bezaklari</h3>
+      <p class="p-desc">Gullar bilan yaratgan dekoratsiyalarim, uyni jannatga aylantirish sirlarim.</p>
+    </div>
+    <div class="portfolio-card reveal" style="transition-delay:0.5s">
+      <span class="p-icon">🎵</span>
+      <h3 class="p-title">Musiqa Pleylistlari</h3>
+      <p class="p-desc">Kayfiyatimga mos musiqa tanlash — bu ham bir san'at. Sevimli kuylarin to'plami.</p>
+    </div>
+    <div class="portfolio-card reveal" style="transition-delay:0.6s">
+      <span class="p-badge">Yaqinda</span>
+      <span class="p-icon">🧁</span>
+      <h3 class="p-title">Taomlar & Retseptlar</h3>
+      <p class="p-desc">Sevib tayyorlagan taomlarim, ko'z ham, til ham xursand bo'ladigan retseptlar.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider">🌷 💗 🌷 💗 🌷</div>
+
+<!-- Blog -->
+<section id="blog">
+  <span class="section-tag reveal">✿ Mening fikrlarim</span>
+  <h2 class="section-title reveal">Sehrli <em>Bilimlar</em></h2>
+  <p class="section-lead reveal">Har kuni biror yangi narsa o'rganaman va bu sahifada siz bilan ulashaman.</p>
+  <div class="blog-list">
+    <div class="blog-item reveal">
+      <div class="blog-icon">🌸</div>
+      <div class="blog-content">
+        <p class="blog-date">✿ BAHORDA ✿</p>
+        <h3 class="blog-title">Bahor yangilanishi: ruh va tanani yangilash</h3>
+        <p class="blog-text">Bahor nafaqat tabiatni, balki bizni ham yangilaydi. Men bu mavsumda qilgan kichik o'zgarishlar hayotimni qanchalik yaxshilaganini ulashaman...</p>
+      </div>
+    </div>
+    <div class="blog-item reveal" style="transition-delay:0.1s">
+      <div class="blog-icon">💛</div>
+      <div class="blog-content">
+        <p class="blog-date">✿ IJOD HAQIDA ✿</p>
+        <h3 class="blog-title">Ijod qilishni nima to'sib qo'yadi?</h3>
+        <p class="blog-text">Ijodiy blokni yengish uchun men ishlatadig'an 5 ta sir. Bazan eng oddiy usullar eng samarali bo'ladi...</p>
+      </div>
+    </div>
+    <div class="blog-item reveal" style="transition-delay:0.2s">
+      <div class="blog-icon">🌺</div>
+      <div class="blog-content">
+        <p class="blog-date">✿ HAYOT HAQIDA ✿</p>
+        <h3 class="blog-title">Kichik baxtilar: hayotdagi oddiy go'zalliklar</h3>
+        <p class="blog-text">Katta baxtni kutib, kichik baxtilarni e'tibordan chetda qoldiramiz. Ular aslida eng kuchli sevinchlari...</p>
+      </div>
+    </div>
+    <div class="blog-item reveal" style="transition-delay:0.3s">
+      <div class="blog-icon">✨</div>
+      <div class="blog-content">
+        <p class="blog-date">✿ MOTIVATSIYA ✿</p>
+        <h3 class="blog-title">Orzularingizga ishoning — ular sizniki</h3>
+        <p class="blog-text">Orzular — bu kelajakning turlari. Men o'z orzularimni qanday yo'lda amalga oshirayotganimni ulashaman...</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">🌞 💛 🌞 💛 🌞</div>
+
+<!-- Goals -->
+<section id="goals">
+  <span class="section-tag reveal">✿ Mening rejalari</span>
+  <h2 class="section-title reveal">Orzular <em>Xaritasi</em></h2>
+  <p class="section-lead reveal">Quyosh nurlari kabi kelajakka uzatilgan orzular va rejalar.</p>
+  <div class="goals-grid">
+    <div class="goal-item reveal">
+      <div class="goal-num">1</div>
+      <div class="goal-text">
+        <h3 class="goal-title">Sertifikat olish</h3>
+        <p class="goal-desc">Ingliz tili bo'yicha mukammal natijalarni qayd etish</p>
+      </div>
+    </div>
+    <div class="goal-item reveal" style="transition-delay:0.1s">
+      <div class="goal-num">2</div>
+      <div class="goal-text">
+        <h3 class="goal-title">📚 Yil davomida 24 kitob</h3>
+        <p class="goal-desc">Har oy 2 ta kitob o'qib, bilimlarni kengaytirish va yangi olamlarni kashf etish</p>
+      </div>
+    </div>
+    <div class="goal-item reveal" style="transition-delay:0.2s">
+      <div class="goal-num">3</div>
+      <div class="goal-text">
+        <h3 class="goal-title">🌍 Yangi shahar sayohati</h3>
+        <p class="goal-desc">Orzu qilgan shaharga borib, yangi madaniyat va go'zalliklarni boshdan kechirish</p>
+      </div>
+    </div>
+    <div class="goal-item reveal" style="transition-delay:0.3s">
+      <div class="goal-num">4</div>
+      <div class="goal-text">
+        <h3 class="goal-title">💪 Sog'lom hayot tarzi</h3>
+        <p class="goal-desc">Har kuni harakatlanish, sog'lom ovqatlanish va ichki tinchlikni saqlash</p>
+      </div>
+    </div>
+    <div class="goal-item reveal" style="transition-delay:0.4s">
+      <div class="goal-num">5</div>
+      <div class="goal-text">
+        <h3 class="goal-title">✍️ Birinchi she'rlar to'plami</h3>
+        <p class="goal-desc">Yozgan she'rlarimni to'plab, kitobcha shaklida chiqarish — katta orzum</p>
+      </div>
+    </div>
+    <div class="goal-item reveal" style="transition-delay:0.5s">
+      <div class="goal-num">6</div>
+      <div class="goal-text">
+        <h3 class="goal-title">🌸 Bu saytni rivojlantirish</h3>
+        <p class="goal-desc">Sevinch's World'ni yanada go'zal va mazmunga boy qilib, ko'proq odamlar bilan ulashish</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">💌 🌸 💌 🌸 💌</div>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="contact-card reveal">
+    <div class="contact-flowers">🌸 🌺 🌼</div>
+    <span class="section-tag">✿ Xabar yuboring</span>
+    <h2 class="section-title" style="font-size:2.5rem">Bog'<em>lanish</em></h2>
+    <p class="section-lead" style="margin: 0 auto 30px; font-size:1rem">
+      Siz bilan tanishishdan xursand bo'laman! Xabaringizni menga yuboring 💕
+    </p>
+    <div class="input-group">
+      <label>✿ Ismingiz</label>
+      <input type="text" placeholder="Sizning chiroyli ismingiz...">
+    </div>
+    <div class="input-group">
+      <label>✿ Email</label>
+      <input type="email" placeholder="email@manzil.com">
+    </div>
+    <div class="input-group">
+      <label>✿ Xabaringiz</label>
+      <textarea placeholder="Mening dunyomda nima yoqdi? Nimalar haqida gaplashamiz?..."></textarea>
+    </div>
+    <button class="submit-btn">🕊️ Xabar yuborish</button>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-logo">Sevinch's World 🌸</div>
+  <p class="footer-text">Sevinchning dunyosida mehmon bo'lganingiz uchun katta rahmat! Yana kelib turing. 💕</p>
+  <p style="color:#d4a0b5; font-size:1.3rem; letter-spacing:5px; margin-bottom:20px">🌸 🌺 🌼 🌷 💐</p>
+  <div class="footer-bottom">Sevinch uchun mehr bilan yaratilgan ❤️ &nbsp;|&nbsp; Sevinchni sevgilisi tomonidan❤️</div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+document.querySelectorAll('a, button, .portfolio-card, .blog-item, .flower-frame').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+});
+
+// Falling petals
+const petalEmojis = ['🌸','🌺','🌼','🌷','🍃','🌹','💐','🌻'];
+const container = document.getElementById('petals');
+function createPetal() {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.fontSize = (12 + Math.random() * 20) + 'px';
+  p.style.animationDuration = (4 + Math.random() * 6) + 's';
+  p.style.animationDelay = (Math.random() * 3) + 's';
+  p.style.opacity = 0.4 + Math.random() * 0.5;
+  container.appendChild(p);
+  setTimeout(() => p.remove(), 10000);
+}
+setInterval(createPetal, 400);
+for (let i = 0; i < 15; i++) setTimeout(createPetal, i * 200);
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => observer.observe(el));
+
+// Sparkle on hero click
+document.getElementById('hero').addEventListener('click', e => {
+  for (let i = 0; i < 12; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    const angle = (i / 12) * 360;
+    const dist = 50 + Math.random() * 60;
+    s.style.left = e.clientX + 'px';
+    s.style.top = e.clientY + pageYOffset + 'px';
+    s.style.setProperty('--tx', Math.cos(angle * Math.PI/180) * dist + 'px');
+    s.style.setProperty('--ty', Math.sin(angle * Math.PI/180) * dist + 'px');
+    s.style.background = ['#FFD700','#FF69B4','#FF1493','#E6B8FF'][Math.floor(Math.random()*4)];
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 2000);
+  }
+});
+
+// Contact form
+document.querySelector('.submit-btn').addEventListener('click', () => {
+  const btn = document.querySelector('.submit-btn');
+  btn.textContent = '✅ Yuborildi! Rahmat 💕';
+  btn.style.background = 'linear-gradient(135deg, #a8e6a3, #4CAF50)';
+  setTimeout(() => {
+    btn.textContent = '🕊️ Xabar yuborish';
+    btn.style.background = '';
+  }, 3000);
+});
+</script>
+</body>
+</html>
